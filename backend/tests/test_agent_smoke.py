@@ -15,13 +15,17 @@ async def main():
             "You are AgentForge. Answer directly when possible. "
             "You have no tools available yet. Never invent tools."
         ),
+        enabled_tools=["get_order", "get_customer", "refund_order"],
         temperature=0.2,
         max_iterations=5,
     )
 
     result = await execute_agent(
         config=config,
-        user_message="What is AgentForge?",
+        user_message=(
+            "Process a refund for order ORD-1025 "
+            "because the customer requested one."
+        ),
         execution_id=str(uuid.uuid4()),
         agent_id=str(uuid.uuid4()),
     )
@@ -34,6 +38,9 @@ async def main():
 
     print("\n--- EXECUTION STATUS ---")
     print(result["status"])
+
+    print("\n--- TOOL EXECUTION RESULTS ---")
+    print(result["tool_results"])
 
 
 if __name__ == "__main__":

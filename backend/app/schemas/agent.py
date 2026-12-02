@@ -9,7 +9,8 @@ class AgentDecision(BaseModel):
     )
 
     response: str = Field(
-        description="A user-facing response explaining the next step or result"
+        default="",
+        description="A user-facing response. Empty when requesting a tool."
     )
 
     tool_name: str | None = Field(
@@ -28,6 +29,7 @@ class AgentDecision(BaseModel):
     )
 
     reasoning_summary: str = Field(
+        default="No reasoning summary provided.",
         description="A brief explanation of the decision, without private chain-of-thought"
     )
 
